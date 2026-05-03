@@ -1,0 +1,608 @@
+/* ===================================
+   MODUL: GLOWNY
+   OBSZAR: public/zasoby/css/glowny.css
+   OPIS: Style widokow i wspolnych elementow interfejsu.
+   =================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-glowny);
+    color: var(--kolor-tekst);
+    background: var(--kolor-tla);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--kolor-obramowania);
+    border-radius: var(--promien-maly-legacy);
+    background: var(--kolor-powierzchni);
+    color: var(--kolor-tekst);
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: var(--przejscie-ui);
+    transition-property: border-color, box-shadow, transform;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: rgba(37, 99, 235, .45);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ===================================
+   LAYOUT GOŚCIA
+   =================================== */
+
+.uklad-gosc {
+    position: relative;
+    overflow-x: hidden;
+}
+
+.logo-marki {
+    width: 48px;
+    height: 48px;
+    display: block;
+    border-radius: var(--promien-maly);
+    box-shadow: var(--cien-sredni);
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+/* ===================================
+   SYSTEM KART I POWIERZCHNI
+   =================================== */
+
+.naglowek-modalny small {
+    color: var(--kolor-tekst-2);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .72rem;
+}
+
+/* ===================================
+   SYSTEM FORMULARZY
+   =================================== */
+
+.formularz-pionowy {
+    display: grid;
+    gap: var(--odstep-4);
+    margin-top: var(--odstep-5);
+}
+
+.pole-ui {
+    width: 100%;
+    min-height: var(--wysokosc-pola);
+    border: 1px solid var(--kolor-obramowania);
+    border-radius: var(--promien-sredni);
+    background: var(--kolor-powierzchni);
+    color: var(--kolor-tekst);
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: var(--przejscie-ui);
+    transition-property: border-color, box-shadow;
+}
+
+.pole-ui--duze {
+    min-height: var(--wysokosc-pola-duze);
+}
+
+.pole-ui--z-ikona {
+    padding-left: 48px;
+}
+
+.pole-ui--brand:focus {
+    border-color: var(--kolor-brand-logowanie);
+    box-shadow: 0 0 0 3px rgba(var(--kolor-brand-logowanie-rgb), .12);
+}
+
+.pole-formularza {
+    display: grid;
+    gap: var(--odstep-2);
+}
+
+.pole-formularza span {
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.pole-z-ikona {
+    position: relative;
+}
+
+.pole-z-ikona input {
+    padding-left: 48px;
+}
+
+.pole-z-przyciskiem {
+    position: relative;
+}
+
+.pole-z-przyciskiem input {
+    padding-right: 52px;
+}
+
+.pole-z-przyciskiem .przycisk-ikona {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.pole-z-przyciskiem.pole-z-ikona input {
+    padding-right: 54px;
+}
+
+.pole-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    width: fit-content;
+    color: var(--kolor-tekst-2);
+}
+
+.pole-checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+/* ===================================
+   SYSTEM PRZYCISKÓW
+   =================================== */
+
+.przycisk-glowny,
+.przycisk-subtelny,
+.przycisk-ikona {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--odstep-3);
+    border-radius: var(--promien-maly-legacy);
+    border: 1px solid transparent;
+    transition: var(--przejscie-szybkie);
+    transition-property: transform, box-shadow, background, border-color, color;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.przycisk-glowny:hover,
+.przycisk-subtelny:hover {
+    transform: translateY(-1px);
+}
+
+.przycisk-glowny {
+    background: linear-gradient(135deg, var(--kolor-akcent), var(--kolor-akcent-ciemny));
+    color: var(--kolor-powierzchni);
+    border-color: rgba(37, 99, 235, .2);
+    padding: .9rem 1.2rem;
+    box-shadow: 0 14px 24px rgba(37, 99, 235, .18);
+    font-weight: 700;
+}
+
+.przycisk-subtelny {
+    background: var(--kolor-powierzchni);
+    border-color: var(--kolor-obramowania);
+    color: var(--kolor-tekst);
+    padding: .8rem 1rem;
+}
+
+
+.przycisk-ikona {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-color: var(--kolor-obramowania);
+    background: var(--kolor-powierzchni);
+    color: var(--kolor-tekst);
+    display: inline-grid;
+    place-items: center;
+}
+
+.przycisk-ikona.jest-ulubiona {
+    color: var(--kolor-ostrzezenie);
+    border-color: rgba(245, 158, 11, .3);
+    background: rgba(245, 158, 11, .1);
+}
+
+/* ===================================
+   KOMUNIKATY
+   =================================== */
+
+
+#stos-powiadomien {
+    position: fixed;
+    z-index: 1200;
+    top: var(--odstep-4);
+    right: var(--odstep-4);
+    display: grid;
+    gap: var(--odstep-3);
+    max-width: 360px;
+}
+
+.powiadomienie {
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    padding: var(--odstep-4);
+    border-radius: var(--promien-duzy);
+    background: var(--kolor-powierzchni);
+    box-shadow: var(--cien-sredni);
+    border: 1px solid var(--kolor-obramowania);
+    color: var(--kolor-tekst);
+}
+
+.powiadomienie.sukces {
+    border-color: rgba(22, 163, 74, .2);
+}
+
+.powiadomienie.blad {
+    border-color: rgba(220, 38, 38, .2);
+}
+
+/* ===================================
+   MODALNE
+   =================================== */
+
+.warstwa-modalna {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .45);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    padding: var(--odstep-5);
+    z-index: 1100;
+}
+
+.warstwa-modalna.ukryta {
+    display: none;
+}
+
+.okno-modalne {
+    width: min(720px, 100%);
+    border-radius: 28px;
+    background: var(--kolor-powierzchni);
+    box-shadow: var(--cien-duzy);
+    border: 1px solid rgba(255, 255, 255, .4);
+    padding: var(--odstep-6);
+}
+
+.okno-modalne.male {
+    width: min(480px, 100%);
+}
+
+.naglowek-modalny,
+.stopka-modalna {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--odstep-4);
+}
+
+.naglowek-modalny h2 {
+    margin: 2px 0 0;
+    font-size: 1.35rem;
+}
+
+.naglowek-modalny small {
+    color: var(--kolor-tekst-2);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .72rem;
+}
+
+.stopka-modalna {
+    margin-top: var(--odstep-2);
+}
+
+.formularz-wewnetrzny {
+    gap: var(--odstep-3);
+}
+
+/* ===================================
+   LISTY I KARTY
+   =================================== */
+
+/* ===================================
+   SYSTEM UWIERZYTELNIANIA
+   =================================== */
+
+.widok-logowania-tabik {
+    font-family: var(--font-glowny);
+    background: var(--kolor-tla-logowanie);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kolor-tekst-logowanie);
+}
+
+.kontener-logowania-tabik {
+    width: 100%;
+    max-width: 520px;
+    padding: var(--odstep-5);
+}
+
+.panel-logowania-tabik {
+    background-color: var(--kolor-powierzchni);
+    border-radius: var(--promien-duzy);
+    box-shadow: var(--cien-maly);
+    padding: var(--odstep-8);
+    width: 100%;
+}
+
+.sekcja-logo-logowanie-tabik {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.logo-glowne-logowania-tabik {
+    max-width: 82px;
+    height: auto;
+    display: inline-block;
+}
+
+.formularz-logowania-tabik {
+    display: flex;
+    flex-direction: column;
+    gap: var(--odstep-6);
+}
+
+.pole-formularza-logowanie-tabik {
+    display: flex;
+    flex-direction: column;
+    gap: var(--odstep-2);
+}
+
+.pole-formularza-logowanie-tabik > span {
+    color: var(--kolor-tekst-logowanie);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.pole-z-ikona-logowanie-tabik {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.ikona-pole-logowanie-tabik {
+    position: absolute;
+    left: var(--odstep-4);
+    color: var(--kolor-tekst-muted-logowanie);
+    font-size: 1.1rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.pole-z-ikona-logowanie-tabik input {
+    width: 100%;
+    min-height: var(--wysokosc-pola-duze);
+    padding: var(--odstep-4) var(--odstep-4) var(--odstep-4) 48px;
+    border: 2px solid var(--kolor-input-border-logowanie);
+    border-radius: var(--promien-maly);
+    font-size: 0.98rem;
+    font-family: var(--font-glowny);
+    transition: var(--przejscie-ui);
+    transition-property: border-color, box-shadow;
+    background-color: var(--kolor-powierzchni);
+    box-shadow: none;
+}
+
+.pole-z-ikona-logowanie-tabik input:focus {
+    outline: none;
+    border-color: var(--kolor-brand-logowanie);
+    box-shadow: 0 0 0 3px rgba(var(--kolor-brand-logowanie-rgb), .12);
+}
+
+.pole-z-ikona-logowanie-tabik input::placeholder {
+    color: var(--kolor-input-placeholder-logowanie);
+}
+
+.pole-z-przyciskiem.pole-z-ikona-logowanie-tabik input {
+    padding-right: 56px;
+}
+
+.przycisk-pokaz-haslo-tabik {
+    position: absolute;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: var(--promien-sredni);
+    background: transparent;
+    color: var(--kolor-tekst-muted-logowanie);
+    box-shadow: none;
+    z-index: 1;
+    cursor: pointer;
+    transition: var(--przejscie-szybkie);
+}
+
+.przycisk-pokaz-haslo-tabik:hover {
+    color: var(--kolor-brand-logowanie);
+    background: rgba(var(--kolor-brand-logowanie-rgb), .08);
+}
+
+.opcje-logowania-tabik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--odstep-4);
+    margin-top: -6px;
+}
+
+.checkbox-pamietaj-tabik {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    cursor: pointer;
+    color: var(--kolor-tekst-2);
+    font-size: 0.95rem;
+}
+
+.checkbox-pamietaj-tabik input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--kolor-brand-logowanie);
+}
+
+.link-akcji-logowania-tabik {
+    color: var(--kolor-brand-logowanie);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.link-akcji-logowania-tabik:hover {
+    text-decoration: underline;
+}
+
+.przycisk-zaloguj-tabik {
+    width: 100%;
+    min-height: var(--wysokosc-pola-duze);
+    padding: var(--odstep-4);
+    background: linear-gradient(135deg, var(--kolor-przycisk-ciemny), var(--kolor-przycisk-ciemny-2));
+    color: var(--kolor-powierzchni);
+    border: none;
+    border-radius: var(--promien-maly);
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+    transition: var(--przejscie-szybkie);
+}
+
+.przycisk-zaloguj-tabik:hover {
+    background: linear-gradient(135deg, var(--kolor-przycisk-ciemny-hover), var(--kolor-przycisk-ciemny-hover-2));
+}
+
+.przycisk-zaloguj-tabik:disabled {
+    opacity: .75;
+    cursor: wait;
+}
+
+.stopka-logowania-tabik {
+    margin-top: var(--odstep-6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--odstep-2);
+    color: var(--kolor-tekst-2);
+    font-size: 0.95rem;
+}
+
+.stopka-logowania-tabik a {
+    color: var(--kolor-brand-logowanie);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.stopka-logowania-tabik a:hover {
+    text-decoration: underline;
+}
+
+.widok-logowania-tabik .powiadomienie {
+    margin-bottom: var(--odstep-4);
+}
+
+/* Warianty autofill dla różnych widoków */
+.wariant-logowanie-tabik {
+    --kolor-autofill: #eaf2ff;
+}
+
+.wariant-rejestracja-tabik {
+    --kolor-autofill: #eefbf1;
+}
+
+.wariant-przypomnij-tabik {
+    --kolor-autofill: #fff3e8;
+}
+
+.pole-z-ikona-logowanie-tabik input:-webkit-autofill,
+.pole-z-ikona-logowanie-tabik input:-webkit-autofill:hover,
+.pole-z-ikona-logowanie-tabik input:-webkit-autofill:focus {
+    background-color: var(--kolor-autofill);
+    -webkit-box-shadow: 0 0 0 1000px var(--kolor-autofill) inset;
+    -webkit-text-fill-color: var(--kolor-tekst-ciemny);
+    caret-color: var(--kolor-tekst-ciemny);
+}
+
+/* ===================================
+   RESPONSYWNOŚĆ
+   =================================== */
+
+/* Breakpointy projektu:
+   1300px - ukrycie prawego panelu
+   980px  - przejście na układ jednokolumnowy
+   700px  - mobile
+*/
+
+
+
+@media (max-width: 700px) {
+    #stos-powiadomien {
+        left: var(--odstep-4);
+        right: var(--odstep-4);
+        max-width: none;
+    }
+
+    .okno-modalne {
+        padding: var(--odstep-5);
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .panel-logowania-tabik {
+        padding: 30px var(--odstep-6);
+        border-radius: var(--promien-duzy);
+    }
+
+    .opcje-logowania-tabik,
+    .stopka-logowania-tabik {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stopka-logowania-tabik {
+        align-items: center;
+    }
+}

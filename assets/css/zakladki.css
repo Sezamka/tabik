@@ -1,0 +1,904 @@
+/* ===================================
+   MODUL: ZAKLADKI
+   OBSZAR: public/zasoby/css/zakladki.css
+   OPIS: Style modulu zakladek.
+   =================================== */
+
+.zakladki-shell {
+    display: grid;
+    gap: var(--odstep-5);
+}
+
+/* ===================================
+   TOOLBAR
+   =================================== */
+
+.zakladki-toolbar {
+    display: grid;
+    grid-template-columns: minmax(48px, 1fr) auto minmax(260px, 1fr);
+    align-items: center;
+    gap: var(--odstep-4);
+}
+
+.zakladki-toolbar-lewa {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.zakladki-toolbar-srodek {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.zakladki-toolbar .zakladki-akcje-gorne {
+    justify-content: flex-end;
+    margin-left: 0;
+}
+
+.zakladki-szukaj-mini {
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    padding: 0 var(--odstep-4);
+    height: var(--wysokosc-pola);
+    border: 1px solid var(--kolor-obramowania);
+    border-radius: var(--promien-duzy);
+    background: var(--kolor-powierzchni);
+    box-shadow: var(--cien-maly);
+}
+
+.zakladki-szukaj-mini i {
+    color: var(--kolor-tekst-2);
+    flex: 0 0 auto;
+}
+
+.zakladki-szukaj-mini input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--kolor-tekst);
+    font-size: 1rem;
+}
+
+.zakladki-szukaj-mini input::placeholder {
+    color: var(--kolor-tekst-3);
+}
+
+.zakladki-akcje-gorne {
+    display: flex;
+    gap: var(--odstep-3);
+    align-items: center;
+    margin-left: auto;
+}
+
+.przycisk-panelowy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    padding: var(--odstep-3) var(--odstep-5);
+    border-radius: var(--promien-sredni);
+    border: 1px solid var(--kolor-obramowania);
+    background: var(--kolor-powierzchni);
+    color: var(--kolor-tekst);
+    font-weight: 700;
+    box-shadow: var(--cien-maly);
+    transition: var(--przejscie-szybkie);
+}
+
+.przycisk-panelowy:hover {
+    transform: translateY(-1px);
+}
+
+.przycisk-panelowy.niebieski {
+    background: var(--kolor-akcent);
+    border-color: var(--kolor-akcent);
+    color: var(--kolor-powierzchni);
+}
+
+/* ===================================
+   KATEGORIE
+   =================================== */
+
+.zakladki-kategorie {
+    overflow-x: auto;
+}
+
+.lista-kategorii-top,
+.lista-kategorii-sortowalna {
+    display: flex;
+    gap: var(--odstep-3);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.lista-kategorii-sortowalna {
+    min-width: 0;
+}
+
+.tab-kategorii {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 var(--odstep-5);
+    border-radius: var(--promien-pelny);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--kolor-tekst-2);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--przejscie-szybkie);
+}
+
+.tab-kategorii:hover {
+    background: rgba(255, 255, 255, .38);
+}
+
+.tab-kategorii.jest-aktywna {
+    background: transparent;
+    border-color: transparent;
+    color: var(--kolor-akcent);
+    box-shadow: none;
+}
+
+.tab-kategorii.tab-dodaj {
+    width: 44px;
+    padding: 0;
+    font-size: 1rem;
+}
+
+/* ===================================
+   SIATKA GRUP
+   =================================== */
+
+.siatka-grup-kompakt {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 300px);
+    justify-content: start;
+    gap: var(--odstep-5);
+    align-items: start;
+    padding: 6px 0 10px;
+    min-height: 320px;
+}
+
+.kolumna-grupy-kompakt,
+.karta-dodaj-grupe {
+    min-width: 0;
+    border-radius: var(--promien-duzy);
+}
+
+.kolumna-grupy-kompakt {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.naglowek-grupy-kompakt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--odstep-3);
+    padding: var(--odstep-3) var(--odstep-4);
+    background: var(--kolor-grupy);
+    border-bottom: 0;
+    border-radius: var(--promien-duzy);
+    position: relative;
+}
+
+.tytul-grupy-kompakt {
+    min-width: 0;
+}
+
+.tytul-grupy-kompakt h4 {
+    margin: 0;
+    color: var(--kolor-tekstu-grupy, #0f172a);
+    font-size: .96rem;
+    line-height: 1.2;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.akcje-grupy-kompakt {
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-2);
+    position: relative;
+}
+
+
+.przycisk-menu-grupy {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: var(--promien-pelny);
+    background: transparent;
+    color: var(--kolor-tekstu-grupy, #0f172a);
+    cursor: pointer;
+    transition: var(--przejscie-szybkie);
+}
+
+.przycisk-menu-grupy:hover {
+    background: rgba(255, 255, 255, .22);
+}
+
+/* ===================================
+   MENU GRUPY
+   =================================== */
+
+.menu-grupy {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    padding: var(--odstep-3);
+    border-radius: var(--promien-maly);
+    border: 1px solid var(--kolor-tekst);
+    background: var(--kolor-powierzchni);
+    box-shadow: var(--cien-duzy);
+    z-index: 20;
+}
+
+.menu-grupy.ukryte {
+    display: none;
+}
+
+.menu-grupy.ma-picker-otwarty {
+    width: 225px;
+}
+
+.menu-kolor-wiersz {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 30px;
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(148, 163, 184, .22);
+    color: #94a3b8;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.pcr-app[data-theme='monolith'] {
+    z-index: 9999;
+}
+
+.pcr-app[data-theme='monolith'] .pcr-interaction input {
+    font-family: inherit;
+}
+
+
+.przycisk-menu-opcja {
+    display: block;
+    width: 100%;
+    padding: var(--odstep-3) 2px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    color: var(--kolor-tekst);
+    cursor: pointer;
+    transition: var(--przejscie-szybkie);
+}
+
+.przycisk-menu-opcja:hover {
+    color: var(--kolor-akcent);
+}
+
+.przycisk-menu-opcja.usun {
+    color: var(--kolor-blad);
+}
+
+/* ===================================
+   LISTA LINKÓW
+   =================================== */
+
+.lista-linkow-w-grupie {
+    display: grid;
+    grid-auto-rows: max-content;
+    align-content: start;
+    align-items: start;
+    gap: 6px;
+    padding: var(--odstep-2);
+    min-height: 170px;
+    overflow: hidden;
+}
+
+.element-linku {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: var(--odstep-2) var(--odstep-3);
+    border-radius: var(--promien-sredni);
+    border: 1px solid transparent;
+    background: transparent;
+    overflow: hidden;
+    cursor: grab;
+    transition: var(--przejscie-szybkie);
+    transition-property: background, border-color, box-shadow, padding;
+}
+
+.element-linku:active,
+.element-linku.sortable-chosen {
+    cursor: grabbing;
+}
+
+.element-linku:hover,
+.element-linku:focus-within {
+    padding-right: 72px;
+    background: transparent;
+    border-color: rgba(77, 137, 245, .14);
+    box-shadow: none;
+}
+
+.element-linku.sortable-ghost {
+    opacity: .55;
+}
+
+.link-glowny {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--odstep-2);
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+.ikona-linku {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: block;
+    border-radius: 3px;
+    flex: 0 0 16px;
+}
+
+.ikona-linku.zastpcza {
+    display: grid;
+    place-items: center;
+    color: var(--kolor-tekst-3);
+    font-size: .65rem;
+}
+
+.link-tytul {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--kolor-tekst);
+    font-weight: 500;
+    font-size: .92rem;
+}
+
+.link-akcje {
+    position: absolute;
+    top: 50%;
+    right: var(--odstep-2);
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100% - 18px);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--przejscie-szybkie);
+}
+
+.element-linku:hover .link-akcje,
+.element-linku:focus-within .link-akcje {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.przycisk-linku-akcji {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--promien-pelny);
+    border: 1px solid var(--kolor-obramowania);
+    background: var(--kolor-powierzchni);
+    color: var(--kolor-tekst-2);
+    font-size: .65rem;
+    flex: 0 0 24px;
+    cursor: pointer;
+    transition: var(--przejscie-szybkie);
+}
+
+.przycisk-linku-akcji:hover {
+    color: var(--kolor-akcent);
+}
+
+.przycisk-linku-akcji.jest-ulubiona {
+    color: var(--kolor-ostrzezenie);
+}
+
+/* ===================================
+   PUSTE STANY
+   =================================== */
+
+.puste-grupy {
+    padding: var(--odstep-6) var(--odstep-4);
+    text-align: center;
+    color: var(--kolor-tekst-3);
+    font-size: .95rem;
+    border: 1px dashed var(--kolor-obramowania);
+    border-radius: var(--promien-sredni);
+    background: rgba(248, 250, 252, .7);
+}
+
+.karta-dodaj-grupe {
+    display: grid;
+    place-items: center;
+    gap: var(--odstep-3);
+    min-height: 220px;
+    border: 2px dashed var(--kolor-obramowania);
+    background: rgba(255, 255, 255, .35);
+    color: var(--kolor-tekst-3);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--przejscie-szybkie);
+}
+
+.karta-dodaj-grupe:hover {
+    background: rgba(255, 255, 255, .5);
+    border-color: var(--kolor-akcent);
+    color: var(--kolor-akcent);
+}
+
+.karta-dodaj-grupe .plus {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--promien-pelny);
+    border: 2px solid currentColor;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+}
+
+/* ===================================
+   RESPONSYWNOŚĆ
+   =================================== */
+
+/* Breakpointy projektu:
+   1300px - ukrycie prawego panelu
+   980px  - przejście na układ jednokolumnowy
+   700px  - mobile
+*/
+
+@media (max-width: 980px) {
+    .zakladki-szukaj-mini {
+        width: 100%;
+        min-width: 100%;
+        max-width: none;
+    }
+
+    .zakladki-akcje-gorne {
+        margin-left: 0;
+    }
+
+    .siatka-grup-kompakt {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kolumna-grupy-kompakt,
+    .karta-dodaj-grupe {
+        min-width: min(100%, 320px);
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .lista-linkow-w-grupie {
+        padding: var(--odstep-3);
+    }
+
+    .element-linku {
+        padding-right: var(--odstep-3);
+    }
+
+    .link-akcje {
+        position: static;
+        transform: none;
+        margin-top: var(--odstep-2);
+        justify-content: flex-end;
+        opacity: 1;
+        pointer-events: auto;
+        max-width: 100%;
+    }
+}
+
+.zakladki-shell--panel {
+    gap: var(--odstep-4);
+}
+
+/* ===================================
+   ODŚWIEŻENIE WIZUALNE MODUŁU ZAKŁADEK
+   Lżejsze karty, mniejsze rogi i spokojniejsze ramki.
+   =================================== */
+.zakladki-szukaj-mini,
+.przycisk-panelowy,
+.kolumna-grupy-kompakt {
+    border-color: rgba(217, 226, 239, .86);
+}
+
+.zakladki-szukaj-mini,
+.przycisk-panelowy {
+    background: rgba(255, 255, 255, .94);
+}
+
+.kolumna-grupy-kompakt {
+    background: transparent;
+    box-shadow: none;
+}
+
+.element-linku {
+    border-radius: var(--promien-maly);
+    background: transparent;
+}
+
+.element-linku:hover,
+.element-linku:focus-within {
+    background: transparent;
+    border-color: rgba(37, 99, 235, .12);
+}
+
+.karta-dodaj-grupe {
+    border: 1px dashed rgba(148, 163, 184, .42);
+    background: rgba(255, 255, 255, .28);
+}
+
+.karta-dodaj-grupe:hover {
+    background: rgba(255, 255, 255, .42);
+}
+
+/* DRAG&DROP - PRZENOSZENIE GRUPY NA KATEGORIE */
+body.przenoszenie-grupy .tab-kategorii[data-drop-kategoria="1"] {
+    border-color: var(--kolor-obramowania);
+    background: rgba(255, 255, 255, .72);
+}
+
+.tab-kategorii.jest-celem-upuszczenia {
+    border-color: var(--kolor-akcent);
+    color: var(--kolor-akcent);
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .16), var(--cien-maly);
+}
+
+.tab-kategorii-wybrana {
+    cursor: grabbing;
+}
+
+.tab-kategorii-przeciagana {
+    opacity: .55;
+}
+
+/* Inline edycja nazwy grupy */
+.tytul-grupy-kompakt h4.jest-edytowany-inline {
+    cursor: text;
+    outline: none;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    min-width: 32px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    caret-color: currentColor;
+}
+
+.tytul-grupy-kompakt h4.jest-edytowany-inline::selection {
+    background: color-mix(in srgb, var(--kolor-grupy) 28%, transparent);
+}
+
+.tytul-grupy-kompakt h4.jest-zapisywany {
+    opacity: .7;
+}
+
+.naglowek-grupy-kompakt.jest-edytowany-inline {
+    cursor: text;
+}
+
+/* ===================================
+   SKALA MODULU ZAKLADEK 75%
+   Mniejsze karty, czcionki, ikony i odstepy zgodne z widokiem referencyjnym.
+   =================================== */
+body.uklad-panel .zakladki-shell {
+    gap: 15px;
+}
+
+body.uklad-panel .zakladki-toolbar {
+    gap: 12px;
+}
+
+body.uklad-panel .zakladki-szukaj-mini {
+    width: 225px;
+    min-width: 225px;
+    max-width: 225px;
+    height: 36px;
+    padding: 0 12px;
+    gap: 9px;
+}
+
+body.uklad-panel .zakladki-szukaj-mini input {
+    font-size: 1rem;
+}
+
+body.uklad-panel .zakladki-akcje-gorne {
+    gap: 9px;
+}
+
+body.uklad-panel .przycisk-panelowy {
+    min-height: 36px;
+    padding: 0 15px;
+    gap: 9px;
+    font-size: 1rem;
+}
+
+body.uklad-panel .lista-kategorii-top,
+body.uklad-panel .lista-kategorii-sortowalna {
+    gap: 9px;
+}
+
+body.uklad-panel .tab-kategorii {
+    min-height: 33px;
+    padding: 0 15px;
+    font-size: 1rem;
+}
+
+body.uklad-panel .tab-kategorii.tab-dodaj {
+    width: 33px;
+    font-size: 1rem;
+}
+
+body.uklad-panel .siatka-grup-kompakt {
+    grid-template-columns: repeat(auto-fill, 225px);
+    gap: 15px;
+    padding: 5px 0 8px;
+    min-height: 240px;
+}
+
+body.uklad-panel .naglowek-grupy-kompakt {
+    gap: 9px;
+    padding: 9px 12px;
+}
+
+body.uklad-panel .tytul-grupy-kompakt h4 {
+    font-size: .96rem;
+}
+
+body.uklad-panel .akcje-grupy-kompakt {
+    gap: 6px;
+}
+
+body.uklad-panel .przycisk-menu-grupy {
+    width: 23px;
+    height: 23px;
+    font-size: .9rem;
+}
+
+body.uklad-panel .lista-linkow-w-grupie {
+    gap: 5px;
+    padding: 6px;
+    min-height: 128px;
+}
+
+body.uklad-panel .element-linku {
+    padding: 6px 9px;
+}
+
+body.uklad-panel .element-linku:hover,
+body.uklad-panel .element-linku:focus-within {
+    padding-right: 54px;
+}
+
+body.uklad-panel .link-glowny {
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 6px;
+}
+
+body.uklad-panel .ikona-linku {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+    border-radius: 2px;
+}
+
+body.uklad-panel .ikona-linku.zastpcza {
+    font-size: .55rem;
+}
+
+body.uklad-panel .link-tytul {
+    font-size: .92rem;
+    line-height: 1.35;
+}
+
+body.uklad-panel .link-akcje {
+    right: 6px;
+    gap: 3px;
+}
+
+body.uklad-panel .przycisk-linku-akcji {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+    font-size: .55rem;
+}
+
+body.uklad-panel .menu-grupy {
+    top: calc(100% + 8px);
+    width: 205px;
+    padding: 9px;
+}
+
+body.uklad-panel .menu-grupy.ma-picker-otwarty {
+    width: 235px;
+}
+
+body.uklad-panel .przycisk-menu-opcja {
+    padding: 9px 2px;
+    font-size: .92rem;
+}
+
+body.uklad-panel .karta-dodaj-grupe {
+    min-height: 165px;
+    gap: 9px;
+    font-size: .9rem;
+}
+
+body.uklad-panel .karta-dodaj-grupe .plus {
+    width: 35px;
+    height: 35px;
+}
+
+body.uklad-panel .puste-grupy {
+    font-size: .9rem;
+}
+
+@media (max-width: 980px) {
+    body.uklad-panel .zakladki-szukaj-mini {
+        width: 100%;
+        min-width: 100%;
+        max-width: none;
+    }
+
+    body.uklad-panel .siatka-grup-kompakt {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.uklad-panel .kolumna-grupy-kompakt,
+    body.uklad-panel .karta-dodaj-grupe {
+        min-width: min(100%, 320px);
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* ===================================
+   ZAKLADKI: lekkie akcje bez tla-kapsulek
+   =================================== */
+.zakladki-akcje-gorne .przycisk-panelowy,
+.zakladki-akcje-gorne .przycisk-panelowy.niebieski {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--kolor-tekst);
+}
+
+.zakladki-akcje-gorne .przycisk-panelowy:hover,
+.zakladki-akcje-gorne .przycisk-panelowy.niebieski:hover {
+    background: rgba(255, 255, 255, .38);
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.zakladki-akcje-gorne .przycisk-panelowy.niebieski i,
+.zakladki-akcje-gorne .przycisk-panelowy.niebieski span {
+    color: var(--kolor-akcent);
+}
+
+/* TABIK FINAL: ikona kolorki i wezszy popup Pickr */
+.kolor-picker-grupy-widget,
+.menu-kolor-wiersz .pcr-button,
+.kolor-picker-grupy-widget .pcr-button,
+.pcr-button.kolor-picker-grupy-widget {
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px !important;
+    padding: 0 !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(15, 23, 42, .16) !important;
+    background: transparent url('../img/kolorki.png') center / contain no-repeat !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+.kolor-picker-grupy-widget::before,
+.kolor-picker-grupy-widget::after,
+.menu-kolor-wiersz .pcr-button::before,
+.menu-kolor-wiersz .pcr-button::after,
+.kolor-picker-grupy-widget .pcr-button::before,
+.kolor-picker-grupy-widget .pcr-button::after,
+.pcr-button.kolor-picker-grupy-widget::before,
+.pcr-button.kolor-picker-grupy-widget::after {
+    display: none !important;
+    opacity: 0 !important;
+    background: none !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy {
+    width: 232px !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy .pcr-swatches {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy .pcr-swatches > button {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+    margin: 0 !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy .pcr-interaction {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy .pcr-interaction input {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    font-size: .78rem !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy .pcr-interaction .pcr-save,
+.pcr-app[data-theme='monolith'].tabik-pickr-grupy .pcr-interaction .pcr-clear {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: .38em .45em !important;
+    font-size: .72rem !important;
+}
+
+@media (max-width: 800px) {
+    .zakladki-toolbar {
+        grid-template-columns: auto 1fr;
+    }
+
+    .zakladki-toolbar-srodek {
+        justify-content: stretch;
+    }
+
+    .zakladki-szukaj-mini {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .zakladki-toolbar .zakladki-akcje-gorne {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}

@@ -1,0 +1,1274 @@
+/* ===================================
+   MODUL: PANEL
+   OBSZAR: public/zasoby/css/panel.css
+   OPIS: Style widokow i wspolnych elementow interfejsu.
+   =================================== */
+
+.uklad-panel {
+    background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, .06), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(14, 165, 233, .035), transparent 24%),
+        var(--kolor-tla);
+}
+
+.motyw-kontrast {
+    --kolor-tla: #0f172a;
+    --kolor-powierzchni: #111827;
+    --kolor-tekst: #f8fafc;
+    --kolor-tekst-2: #cbd5e1;
+    --kolor-obramowania: #334155;
+    --cien-duzy: 0 24px 60px rgba(0, 0, 0, 0.25);
+    --cien-sredni: 0 14px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* ===================================
+   NAWIGACJA I AVATAR
+   =================================== */
+
+.opis-marki {
+    display: grid;
+    min-width: 0;
+    text-align: center;
+}
+
+.opis-marki strong {
+    font-size: 1rem;
+}
+
+.nawigacja-glowna {
+    display: grid;
+    gap: var(--odstep-3);
+}
+
+.link-boczny {
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-4);
+    padding: var(--odstep-4) 15px;
+    border: 0;
+    border-radius: var(--promien-sredni);
+    color: var(--kolor-tekst-2);
+    transition: var(--przejscie-szybkie);
+    transition-property: background, color, transform;
+}
+
+.link-boczny:hover {
+    transform: translateY(-1px);
+    background: rgba(241, 245, 249, .86);
+    color: var(--kolor-tekst);
+}
+
+.link-boczny.jest-aktywny {
+    background: linear-gradient(135deg, rgba(37, 99, 235, .11), rgba(14, 165, 233, .08));
+    color: var(--kolor-akcent);
+    font-weight: 700;
+}
+
+.avatar-profilu {
+    width: 50px;
+    height: 50px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+/* ===================================
+   PANEL KONTEKSTOWY (PRAWY)
+   =================================== */
+
+.panel-kontekstowy {
+    padding: var(--odstep-6) var(--odstep-5);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .84), rgba(248, 251, 255, .74));
+    backdrop-filter: blur(12px);
+    border-left: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--odstep-5);
+    overflow-y: auto;
+}
+
+.przycisk-zwin-prawy {
+    position: fixed;
+    top: var(--odstep-6);
+    right: var(--odstep-6);
+    z-index: 1100;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--promien-duzy);
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid rgba(217, 226, 239, .82);
+    box-shadow: var(--cien-sredni);
+}
+
+.panel-kontekstowy-naglowek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--odstep-3);
+}
+
+.panel-kontekstowy-naglowek strong {
+    font-size: .95rem;
+}
+
+.sekcja-kontekstowa {
+    background: var(--kolor-panel-glass-mocny);
+    border: 1px solid rgba(217, 226, 239, .82);
+    border-radius: var(--promien-duzy);
+    padding: var(--odstep-5);
+    box-shadow: var(--cien-sredni);
+}
+
+.naglowek-sekcji {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--odstep-4);
+    margin-bottom: var(--odstep-4);
+}
+
+.naglowek-sekcji h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.naglowek-sekcji small {
+    color: var(--kolor-tekst-2);
+}
+
+.zegar-cyfrowy {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.lista-wskazowek {
+    margin: 0;
+    padding-left: var(--odstep-5);
+    color: var(--kolor-tekst-2);
+    line-height: 1.7;
+}
+
+
+/* ===================================
+   SEKCJE I KARTY PANELU
+   =================================== */
+
+.sekcja-panelowa {
+    background: rgba(255, 255, 255, .9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 226, 239, .82);
+    border-radius: var(--promien-duzy);
+    box-shadow: var(--cien-duzy);
+    padding: var(--odstep-6);
+    margin-bottom: var(--odstep-6);
+}
+
+.sekcja-naglowek {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--odstep-5);
+    margin-bottom: var(--odstep-6);
+}
+
+.sekcja-naglowek h2 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+}
+
+.sekcja-naglowek p {
+    margin: 0;
+    color: var(--kolor-tekst-2);
+    line-height: 1.7;
+}
+
+.formularz-dwie-kolumny {
+    display: grid;
+    gap: var(--odstep-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ===================================
+   PROFIL
+   =================================== */
+
+/* ===================================
+   STANY PANELI
+   =================================== */
+
+.panel-kontekstowy.jest-ukryty {
+    display: none;
+}
+
+.przycisk-zwin-prawy.jest-ukryty {
+    display: none;
+}
+
+.przycisk-zwin-prawy.jest-widoczny {
+    display: inline-flex;
+}
+
+/* ===================================
+   RESPONSYWNOŚĆ
+   =================================== */
+
+/* Breakpointy projektu:
+   1300px - ukrycie prawego panelu
+   980px  - przejście na układ jednokolumnowy
+   700px  - mobile
+*/
+
+@media (max-width: 1300px) {
+
+.panel-kontekstowy {
+        display: none;
+    }
+
+    .przycisk-zwin-prawy.jest-widoczny {
+        display: inline-flex;
+        top: var(--odstep-4);
+        right: var(--odstep-4);
+    }
+
+    .panel-kontekstowy.jest-widoczny {
+        display: grid;
+        position: fixed;
+        right: var(--odstep-4);
+        top: var(--odstep-4);
+        width: min(340px, calc(100vw - 32px));
+        height: auto;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        z-index: 1200;
+        border-radius: 28px;
+        box-shadow: var(--cien-duzy);
+    }
+
+    .przycisk-zwin-prawy.jest-ukryty {
+        display: none;
+    }
+}
+
+
+@media (max-width: 700px) {
+    .obszar-glowny {
+        padding: var(--odstep-4);
+    }
+
+    .sekcja-panelowa {
+        padding: var(--odstep-5);
+        border-radius: 22px;
+    }
+
+    .formularz-dwie-kolumny {
+        grid-template-columns: 1fr;
+    }
+
+    .sekcja-naglowek {
+        flex-direction: column;
+    }
+}
+
+/* Air Datepicker w prawym panelu */
+#kalendarz-panelu {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#kalendarz-panelu .air-datepicker {
+    width: 100%;
+    max-width: 236px;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    font-family: inherit;
+}
+
+#kalendarz-panelu .air-datepicker.-inline- {
+    border: 0;
+}
+
+#kalendarz-panelu .air-datepicker--navigation {
+    padding: 0 0 var(--odstep-2);
+}
+
+#kalendarz-panelu .air-datepicker--content {
+    padding: 0;
+}
+
+#kalendarz-panelu .air-datepicker-cell {
+    border-radius: 10px;
+}
+
+#kalendarz-panelu .air-datepicker-cell.-selected-,
+#kalendarz-panelu .air-datepicker-cell.-selected-.-current- {
+    background: var(--kolor-akcentu, #2563eb);
+    color: #fff;
+}
+
+#kalendarz-panelu .air-datepicker-cell.-current- {
+    color: var(--kolor-akcentu, #2563eb);
+    font-weight: 700;
+}
+
+#kalendarz-panelu .komunikat-kalendarza {
+    margin: 0;
+    color: var(--kolor-tekst-drugorzedny);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ===================================
+   PRZYCISK ZWIJANIA PRAWEGO PANELU
+   =================================== */
+.panel-kontekstowy .panel-kontekstowy-naglowek .przycisk-zwin,
+.przycisk-zwin-prawy,
+.przycisk-zwin-prawy.jest-widoczny {
+    position: fixed;
+    top: auto;
+    right: var(--odstep-6);
+    bottom: var(--odstep-6);
+    z-index: 1100;
+}
+
+.panel-kontekstowy .panel-kontekstowy-naglowek .przycisk-zwin {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--promien-duzy);
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid var(--kolor-obramowania);
+    box-shadow: var(--cien-sredni);
+}
+
+@media (max-width: 1300px) {
+    .przycisk-zwin-prawy.jest-widoczny {
+        top: auto;
+        right: var(--odstep-4);
+        bottom: var(--odstep-4);
+    }
+
+    .panel-kontekstowy.jest-widoczny .panel-kontekstowy-naglowek .przycisk-zwin {
+        right: var(--odstep-4);
+        bottom: var(--odstep-4);
+    }
+}
+
+/* ===================================
+   UKLAD Z GORNA BELKA
+   Zastepuje staly lewy panel boczny.
+   =================================== */
+
+.powloka-aplikacji {
+    --aktualna-szerokosc-panel-prawy: var(--szerokosc-panel-prawy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    transition: none;
+}
+
+.powloka-aplikacji.panel-prawy-ukryty {
+    --aktualna-szerokosc-panel-prawy: 0px;
+}
+
+.uklad-roboczy {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--aktualna-szerokosc-panel-prawy);
+    transition: grid-template-columns var(--przejscie-szybkie);
+}
+
+.obszar-aplikacji {
+    min-width: 0;
+    display: block;
+}
+
+.obszar-glowny {
+    padding: var(--odstep-5) var(--odstep-6) var(--odstep-6);
+    min-width: 0;
+}
+
+.gorna-belka {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-width: 0;
+    padding: 10px var(--odstep-6);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .90), rgba(248, 251, 255, .78));
+    border-bottom: 1px solid rgba(217, 226, 239, .72);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .04);
+}
+
+.gorna-belka-glowna {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-4);
+}
+
+.marka-gorna {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    min-width: 0;
+    color: var(--kolor-tekst);
+    font-weight: 800;
+    flex: 0 0 auto;
+}
+
+.gorna-belka .logo-marki {
+    width: 56px;
+    height: 56px;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    display: block;
+}
+
+.gorna-belka .opis-marki {
+    display: grid;
+    text-align: left;
+}
+
+.gorna-belka .nawigacja-glowna {
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-2);
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.gorna-belka .link-boczny {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 0 var(--odstep-4);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--kolor-tekst-2);
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+.gorna-belka .link-boczny:hover {
+    transform: none;
+    background: transparent;
+    color: var(--kolor-akcent);
+    box-shadow: none;
+}
+
+.gorna-belka .link-boczny.jest-aktywny {
+    background: transparent;
+    color: var(--kolor-akcent);
+    box-shadow: none;
+}
+
+.profil-gorny {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--odstep-3);
+    min-width: 0;
+    padding-left: var(--odstep-2);
+    flex: 0 1 auto;
+}
+
+.profil-gorny .avatar-profilu {
+    width: 50px;
+    height: 50px;
+    border-radius: 999px;
+}
+
+.dane-profilu-gorne {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.dane-profilu-gorne strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .9rem;
+}
+
+.dane-profilu-gorne small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--kolor-tekst-2);
+    font-size: .78rem;
+}
+
+.link-profil-gorny {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--odstep-2);
+    min-height: 42px;
+    padding: 0 var(--odstep-4);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--kolor-tekst-2);
+    font-weight: 700;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    box-shadow: none;
+}
+
+.link-profil-gorny:hover {
+    transform: none;
+    background: transparent;
+    color: var(--kolor-akcent);
+    box-shadow: none;
+}
+
+.link-profil-gorny.jest-aktywny {
+    background: transparent;
+    color: var(--kolor-akcent);
+    box-shadow: none;
+}
+
+.link-wyloguj-gorny {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--odstep-2);
+    min-height: 42px;
+    padding: 0 var(--odstep-4);
+    border-radius: var(--promien-sredni);
+    color: var(--kolor-blad);
+    font-weight: 700;
+    flex: 0 0 auto;
+}
+
+.link-wyloguj-gorny:hover {
+    background: rgba(239, 68, 68, .08);
+}
+
+
+.panel-kontekstowy {
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+}
+
+@media (max-width: 1300px) {
+    .powloka-aplikacji,
+    .powloka-aplikacji.panel-prawy-ukryty {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .uklad-roboczy,
+    .powloka-aplikacji.panel-prawy-ukryty .uklad-roboczy {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel-kontekstowy {
+        top: var(--odstep-4);
+        height: auto;
+    }
+
+    .panel-kontekstowy.jest-widoczny {
+        top: var(--odstep-4);
+    }
+}
+
+@media (max-width: 980px) {
+    .gorna-belka {
+        padding-inline: var(--odstep-4);
+    }
+
+    .gorna-belka-glowna {
+        flex-wrap: wrap;
+    }
+
+    .gorna-belka .nawigacja-glowna {
+        order: 5;
+        flex-basis: 100%;
+    }
+
+    .profil-gorny {
+        margin-left: auto;
+        flex: 0 1 220px;
+    }
+}
+
+@media (max-width: 700px) {
+    .gorna-belka {
+        padding: var(--odstep-3) var(--odstep-4);
+    }
+
+    .gorna-belka .logo-marki {
+        width: 46px;
+        height: 46px;
+    }
+
+    .gorna-belka .opis-marki,
+    .dane-profilu-gorne,
+    .link-wyloguj-gorny span {
+        display: none;
+    }
+
+    .profil-gorny {
+        flex: 0 0 auto;
+        padding-left: 0;
+        margin-left: auto;
+    }
+
+    .gorna-belka .link-boczny {
+        padding-inline: var(--odstep-3);
+    }
+
+    .obszar-glowny {
+        padding: var(--odstep-4);
+    }
+}
+
+/* ===================================
+   SKALA PANELU 75%
+   Widok aplikacji po zalogowaniu ma odpowiadac pomniejszeniu przegladarki do ok. 75%.
+   =================================== */
+html:has(body.uklad-panel) {
+    font-size: 75%;
+}
+
+body.uklad-panel {
+    font-size: 1rem;
+}
+
+body.uklad-panel .powloka-aplikacji {
+    --szerokosc-panel-prawy: 240px;
+}
+
+body.uklad-panel .gorna-belka {
+    padding: 7px 18px;
+}
+
+body.uklad-panel .gorna-belka-glowna {
+    min-height: 44px;
+    gap: 12px;
+}
+
+body.uklad-panel .gorna-belka .logo-marki {
+    width: 42px;
+    height: 42px;
+}
+
+body.uklad-panel .gorna-belka .link-boczny,
+body.uklad-panel .link-profil-gorny,
+body.uklad-panel .link-wyloguj-gorny {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 1rem;
+}
+
+body.uklad-panel .profil-gorny {
+    gap: 9px;
+}
+
+body.uklad-panel .profil-gorny .avatar-profilu {
+    width: 50px;
+    height: 50px;
+    border-radius: 999px;
+}
+
+body.uklad-panel .dane-profilu-gorne strong {
+    font-size: .9rem;
+}
+
+body.uklad-panel .dane-profilu-gorne small {
+    font-size: .78rem;
+}
+
+body.uklad-panel .obszar-glowny {
+    padding: 15px 18px 18px;
+}
+
+body.uklad-panel .panel-kontekstowy {
+    top: 60px;
+    height: calc(100vh - 60px);
+    padding: 15px 12px;
+    gap: 15px;
+}
+
+body.uklad-panel .panel-kontekstowy-naglowek strong {
+    font-size: 1rem;
+}
+
+body.uklad-panel .sekcja-kontekstowa {
+    padding: 15px;
+}
+
+body.uklad-panel .naglowek-sekcji {
+    margin-bottom: 12px;
+}
+
+body.uklad-panel .naglowek-sekcji h2 {
+    font-size: 1rem;
+}
+
+body.uklad-panel .naglowek-sekcji small,
+body.uklad-panel .lista-wskazowek {
+    font-size: .82rem;
+}
+
+body.uklad-panel .zegar-cyfrowy {
+    font-size: clamp(2.2rem, 3.2vw, 3.1rem);
+}
+
+body.uklad-panel #kalendarz-panelu .air-datepicker {
+    max-width: 177px;
+    font-size: .82rem;
+}
+
+body.uklad-panel #kalendarz-panelu .air-datepicker--navigation {
+    padding-bottom: 6px;
+}
+
+body.uklad-panel #kalendarz-panelu .air-datepicker-cell {
+    border-radius: 7px;
+}
+
+body.uklad-panel .panel-kontekstowy .panel-kontekstowy-naglowek .przycisk-zwin,
+body.uklad-panel .przycisk-zwin-prawy,
+body.uklad-panel .przycisk-zwin-prawy.jest-widoczny {
+    width: 35px;
+    height: 35px;
+    right: 18px;
+    bottom: 18px;
+}
+
+@media (max-width: 1300px) {
+    body.uklad-panel .panel-kontekstowy.jest-widoczny {
+        width: min(255px, calc(100vw - 24px));
+        max-height: calc(100vh - 24px);
+        border-radius: 21px;
+    }
+}
+
+@media (max-width: 700px) {
+    html:has(body.uklad-panel) {
+        font-size: 87.5%;
+    }
+
+    body.uklad-panel .gorna-belka .logo-marki {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ===================================
+   PROFIL - WIDOK KARTOWY
+   Uklad z referencji, stylistyka dopasowana do Tabik.
+   =================================== */
+body.modul-profil .uklad-roboczy,
+body.modul-profil .powloka-aplikacji.panel-prawy-ukryty .uklad-roboczy {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.modul-profil .panel-kontekstowy,
+body.modul-profil .przycisk-zwin-prawy {
+    display: none !important;
+}
+
+body.modul-profil .obszar-glowny {
+    min-height: calc(100vh - 79px);
+    padding: 0;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, .08), transparent 28%),
+        radial-gradient(circle at 88% 82%, rgba(14, 165, 233, .06), transparent 32%),
+        var(--kolor-tla);
+}
+
+.profil-nowy {
+    min-height: calc(100vh - 79px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(34px, 7vh, 82px) var(--odstep-6);
+    color: var(--kolor-tekst);
+    font-family: var(--font-glowny);
+}
+
+.profil-nowy-powloka {
+    width: min(100%, 920px);
+}
+
+.profil-nowy-siatka {
+    display: grid;
+    grid-template-columns: minmax(280px, 320px) minmax(460px, 1fr);
+    gap: var(--odstep-5);
+    align-items: stretch;
+}
+
+.profil-karta {
+    position: relative;
+    overflow: hidden;
+    background: var(--kolor-panel-glass-mocny);
+    border: 1px solid var(--kolor-obramowania);
+    border-radius: 20px;
+    box-shadow: var(--cien-duzy);
+    backdrop-filter: blur(12px);
+}
+
+.profil-karta-konto,
+.profil-karta-preferencje {
+    padding: var(--odstep-6);
+}
+
+.profil-karta-konto::after {
+    content: "";
+    position: absolute;
+    top: -48px;
+    right: -48px;
+    width: 150px;
+    height: 150px;
+    border-radius: var(--promien-pelny);
+    background: radial-gradient(circle, rgba(37, 99, 235, .10), transparent 68%);
+    pointer-events: none;
+}
+
+.profil-konto-gora {
+    position: relative;
+    z-index: 1;
+    padding-bottom: var(--odstep-5);
+    margin-bottom: var(--odstep-5);
+    border-bottom: 1px solid var(--kolor-obramowania);
+}
+
+.profil-avatar-duzy {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--kolor-akcent), var(--kolor-info));
+    border: 1px solid rgba(37, 99, 235, .16);
+    box-shadow: 0 14px 24px rgba(37, 99, 235, .18);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.profil-meta-uzytkownika {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
+.profil-meta-uzytkownika strong {
+    color: var(--kolor-tekst);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profil-meta-uzytkownika small {
+    color: var(--kolor-tekst-2);
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+}
+
+.profil-lista-meta {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--odstep-3);
+    margin: 0;
+}
+
+.profil-formularz {
+    display: grid;
+    gap: var(--odstep-5);
+}
+
+.profil-pole {
+    gap: 9px;
+}
+
+.profil-pole span {
+    color: var(--kolor-tekst-2);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.profil-pole select {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid var(--kolor-obramowania);
+    border-radius: var(--promien-duzy);
+    background: rgba(255, 255, 255, .94);
+    color: var(--kolor-tekst);
+    padding: 0 16px;
+    font: inherit;
+    font-weight: 500;
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+    transition: border-color var(--przejscie-szybkie), box-shadow var(--przejscie-szybkie), background var(--przejscie-szybkie);
+}
+
+.profil-pole select:hover {
+    border-color: var(--kolor-obramowanie-szary-ciemny);
+    background: #fff;
+}
+
+.profil-pole select:focus {
+    border-color: rgba(37, 99, 235, .56);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .10);
+}
+
+.profil-akcje {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--odstep-3);
+    padding-top: var(--odstep-2);
+}
+
+.profil-przycisk-anuluj,
+.profil-przycisk-zapisz {
+    min-height: 46px;
+    border-radius: var(--promien-duzy);
+    padding-inline: 22px;
+    font-weight: 800;
+}
+
+.profil-przycisk-anuluj {
+    background: #fff;
+    color: var(--kolor-tekst-2);
+    border-color: var(--kolor-obramowania);
+}
+
+.profil-przycisk-anuluj:hover {
+    color: var(--kolor-tekst);
+    border-color: var(--kolor-obramowanie-szary-ciemny);
+}
+
+.profil-przycisk-zapisz {
+    background: var(--kolor-akcent);
+    border-color: var(--kolor-akcent);
+    color: #fff;
+    box-shadow: 0 12px 24px rgba(37, 99, 235, .18);
+}
+
+.profil-przycisk-zapisz:hover {
+    background: var(--kolor-akcent-ciemny);
+    border-color: var(--kolor-akcent-ciemny);
+}
+
+@media (max-width: 980px) {
+    .profil-nowy-powloka {
+        width: min(100%, 680px);
+    }
+
+    .profil-nowy-siatka {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    body.modul-profil .obszar-glowny,
+    .profil-nowy {
+        min-height: calc(100vh - 124px);
+    }
+
+    .profil-nowy {
+        align-items: start;
+        padding: var(--odstep-5) var(--odstep-4);
+    }
+
+    .profil-karta-konto,
+    .profil-karta-preferencje {
+        padding: var(--odstep-5);
+    }
+
+    .profil-akcje {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profil-avatar-duzy {
+        width: 56px;
+        height: 56px;
+    }
+
+    .profil-przycisk-anuluj,
+    .profil-przycisk-zapisz {
+        width: 100%;
+    }
+}
+
+/* ===================================
+   PROFIL - uproszczony widok i preferencje uzytkownika
+   =================================== */
+body.modul-zakladki .obszar-glowny {
+    background: var(--kolor-tla-zakladki, var(--kolor-tla));
+}
+
+body.modul-widok2 .obszar-glowny {
+    min-height: calc(100vh - 79px);
+    background: var(--kolor-tla-widok2, var(--kolor-tla));
+}
+
+body.modul-profil .obszar-glowny {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, .06), transparent 28%),
+        radial-gradient(circle at 88% 82%, rgba(14, 165, 233, .05), transparent 32%),
+        var(--kolor-tla);
+}
+
+.profil-nowy-powloka {
+    display: block;
+}
+
+.profil-nowy-siatka {
+    grid-template-columns: minmax(280px, 320px) minmax(520px, 1fr);
+}
+
+.profil-konto-gora {
+    display: flex;
+    align-items: center;
+    gap: var(--odstep-4);
+    padding-bottom: var(--odstep-5);
+    margin-bottom: var(--odstep-5);
+}
+
+.profil-avatar-upload {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    cursor: pointer;
+}
+
+.profil-avatar-duzy,
+.profil-avatar-obraz {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--promien-pelny);
+    display: grid;
+    place-items: center;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.profil-avatar-duzy {
+    background: linear-gradient(135deg, var(--kolor-akcent), var(--kolor-info));
+    border: 1px solid rgba(37, 99, 235, .16);
+    box-shadow: 0 14px 24px rgba(37, 99, 235, .16);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.profil-avatar-obraz {
+    border: 1px solid var(--kolor-obramowania);
+    box-shadow: var(--cien-maly);
+}
+
+.profil-avatar-podpowiedz {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--promien-pelny);
+    background: var(--kolor-tekst);
+    color: #fff;
+    font-size: .75rem;
+    border: 2px solid #fff;
+}
+
+.profil-meta-uzytkownika strong {
+    font-size: 1.2rem;
+}
+
+.profil-lista-meta {
+    gap: var(--odstep-3);
+}
+
+.profil-pole input,
+.profil-pole select {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid var(--kolor-obramowania);
+    border-radius: var(--promien-duzy);
+    background: rgba(255, 255, 255, .94);
+    color: var(--kolor-tekst);
+    padding: 0 16px;
+    font: inherit;
+    font-weight: 500;
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+    transition: border-color var(--przejscie-szybkie), box-shadow var(--przejscie-szybkie), background var(--przejscie-szybkie);
+}
+
+.profil-pole input[readonly] {
+    color: var(--kolor-tekst-2);
+    background: rgba(248, 250, 252, .78);
+}
+
+.profil-pole input:hover,
+.profil-pole select:hover {
+    border-color: var(--kolor-obramowanie-szary-ciemny);
+    background: #fff;
+}
+
+.profil-pole input:focus,
+.profil-pole select:focus {
+    border-color: rgba(37, 99, 235, .56);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .10);
+}
+
+.profil-karta-preferencje {
+    display: flex;
+    align-items: stretch;
+}
+
+.profil-karta-preferencje .profil-formularz {
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .profil-konto-gora {
+        align-items: flex-start;
+    }
+}
+
+/* ===================================
+   TLO MODULOW: kolor preferencji na calej stronie
+   =================================== */
+body.uklad-panel.modul-zakladki {
+    background: var(--kolor-tla-zakladki, var(--kolor-tla));
+}
+
+body.uklad-panel.modul-widok2 {
+    background: var(--kolor-tla-widok2, var(--kolor-tla));
+}
+
+body.uklad-panel.modul-zakladki .powloka-aplikacji,
+body.uklad-panel.modul-zakladki .uklad-roboczy,
+body.uklad-panel.modul-zakladki .obszar-aplikacji,
+body.uklad-panel.modul-zakladki .obszar-glowny {
+    background: var(--kolor-tla-zakladki, var(--kolor-tla));
+}
+
+body.uklad-panel.modul-widok2 .powloka-aplikacji,
+body.uklad-panel.modul-widok2 .uklad-roboczy,
+body.uklad-panel.modul-widok2 .obszar-aplikacji,
+body.uklad-panel.modul-widok2 .obszar-glowny {
+    background: var(--kolor-tla-widok2, var(--kolor-tla));
+}
+
+body.uklad-panel.modul-zakladki .uklad-roboczy,
+body.uklad-panel.modul-zakladki .obszar-aplikacji,
+body.uklad-panel.modul-zakladki .obszar-glowny,
+body.uklad-panel.modul-widok2 .uklad-roboczy,
+body.uklad-panel.modul-widok2 .obszar-aplikacji,
+body.uklad-panel.modul-widok2 .obszar-glowny {
+    min-height: calc(100vh - 65px);
+}
+
+/* TABIK: wybor tla w module Widok 2 */
+.widok2-shell {
+    display: grid;
+    gap: var(--odstep-5);
+}
+
+.widok2-toolbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* TABIK: wspolny przycisk wyboru tla modulu */
+.przycisk-tla-modulu {
+    width: 42px;
+    height: 42px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: transparent url('../img/kolorki.png') center / 32px 32px no-repeat !important;
+    cursor: pointer;
+    box-shadow: none;
+    transition: transform var(--przejscie-szybkie), opacity var(--przejscie-szybkie);
+}
+
+.przycisk-tla-modulu:hover {
+    transform: translateY(-1px);
+    opacity: .86;
+}
+
+.przycisk-tla-modulu .pcr-button,
+.pcr-button.przycisk-tla-modulu {
+    width: 42px !important;
+    height: 42px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: transparent url('../img/kolorki.png') center / 32px 32px no-repeat !important;
+    box-shadow: none !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-tlo {
+    width: 260px !important;
+    max-width: 260px !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-tlo .pcr-swatches {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-tlo .pcr-interaction {
+    gap: 6px !important;
+}
+
+.pcr-app[data-theme='monolith'].tabik-pickr-tlo .pcr-interaction input {
+    min-width: 0 !important;
+}
+
+/* TABIK FIX: Pickr nie moze zaslaniac ikony kolorki.png podgladem koloru/szachownica */
+.przycisk-tla-modulu.pcr-button,
+.pcr-button.przycisk-tla-modulu,
+.przycisk-tla-modulu .pcr-button {
+    background-color: transparent !important;
+    background-image: url('../img/kolorki.png') !important;
+    background-position: center !important;
+    background-size: 32px 32px !important;
+    background-repeat: no-repeat !important;
+    color: transparent !important;
+}
+
+.przycisk-tla-modulu.pcr-button::before,
+.przycisk-tla-modulu.pcr-button::after,
+.pcr-button.przycisk-tla-modulu::before,
+.pcr-button.przycisk-tla-modulu::after,
+.przycisk-tla-modulu .pcr-button::before,
+.przycisk-tla-modulu .pcr-button::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
